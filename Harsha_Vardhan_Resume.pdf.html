@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harsha Vardhan — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #1a1a2e;
+    background: #f5f5f5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+    font-size: 9.5pt;
+  }
+
+  .resume-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media screen {
+    .resume-page {
+      box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+      margin: 20px auto;
+    }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .resume-page {
+      margin: 0;
+      box-shadow: none;
+      width: 100%;
+      min-height: auto;
+    }
+    .no-print { display: none !important; }
+  }
+
+  /* === HEADER === */
+  .header {
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+    color: #fff;
+    padding: 28px 36px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255, 107, 44, 0.08);
+    filter: blur(40px);
+  }
+
+  .header-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .header h1 {
+    font-size: 22pt;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+
+  .header h1 .accent {
+    color: #ff6b2c;
+    color: #e07b39;
+  }
+
+  .header-subtitle {
+    font-size: 10pt;
+    font-weight: 500;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 12px;
+  }
+
+  .header-subtitle .sep {
+    color: #e07b39;
+    margin: 0 6px;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5pt;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .header-meta a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+  }
+
+  .header-meta a:hover {
+    color: #e07b39;
+  }
+
+  .header-meta .item::before {
+    content: '›';
+    color: #e07b39;
+    margin-right: 5px;
+    font-weight: 700;
+  }
+
+  /* === BODY === */
+  .resume-body {
+    display: grid;
+    grid-template-columns: 1fr 210px;
+    gap: 0;
+  }
+
+  .main-col {
+    padding: 22px 28px 22px 36px;
+    border-right: 1px solid #eee;
+  }
+
+  .side-col {
+    padding: 22px 28px 22px 20px;
+    background: #fafafa;
+  }
+
+  /* === SECTION HEADERS === */
+  .section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #e07b39;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid #e07b39;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .section + .section {
+    margin-top: 16px;
+  }
+
+  /* === EXPERIENCE / EDUCATION ENTRIES === */
+  .entry {
+    margin-bottom: 12px;
+  }
+
+  .entry:last-child { margin-bottom: 0; }
+
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2px;
+  }
+
+  .entry-title {
+    font-weight: 700;
+    font-size: 10pt;
+    color: #1a1a2e;
+  }
+
+  .entry-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    font-weight: 600;
+    color: #e07b39;
+    white-space: nowrap;
+  }
+
+  .entry-org {
+    font-size: 9pt;
+    color: #666;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .entry-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .entry-list li {
+    font-size: 9pt;
+    line-height: 1.55;
+    color: #444;
+    padding-left: 12px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+
+  .entry-list li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: #e07b39;
+    font-weight: 600;
+  }
+
+  .cert-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.5pt;
+    font-weight: 600;
+    color: #fff;
+    background: #1a1a2e;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-top: 4px;
+  }
+
+  /* === PROJECT CARDS === */
+  .project {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .project:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .project-name {
+    font-weight: 700;
+    font-size: 9.5pt;
+    color: #1a1a2e;
+    margin-bottom: 1px;
+  }
+
+  .project-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #e07b39;
+    margin-bottom: 3px;
+  }
+
+  .project-desc {
+    font-size: 8.5pt;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 4px;
+  }
+
+  .project-tags .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.5pt;
+    background: #f0f0f0;
+    border: 1px solid #e0e0e0;
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: #555;
+  }
+
+  /* === SIDEBAR SECTIONS === */
+  .side-section + .side-section {
+    margin-top: 16px;
+  }
+
+  .side-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #e07b39;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid #e07b39;
+  }
+
+  .skill-group {
+    margin-bottom: 10px;
+  }
+
+  .skill-group:last-child { margin-bottom: 0; }
+
+  .skill-group-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.5pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #999;
+    margin-bottom: 4px;
+  }
+
+  .skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .skill-items .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 2px 7px;
+    border-radius: 3px;
+    color: #444;
+  }
+
+  /* === ACHIEVEMENTS === */
+  .ach-list {
+    list-style: none;
+  }
+
+  .ach-list li {
+    font-size: 8pt;
+    line-height: 1.5;
+    color: #444;
+    padding-left: 12px;
+    position: relative;
+    margin-bottom: 3px;
+  }
+
+  .ach-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #e07b39;
+    font-weight: 700;
+    font-size: 7.5pt;
+  }
+
+  /* === LEARNING === */
+  .learn-list {
+    list-style: none;
+  }
+
+  .learn-list li {
+    font-size: 8pt;
+    line-height: 1.55;
+    color: #444;
+    padding-left: 12px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+
+  .learn-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #e07b39;
+    font-weight: 600;
+  }
+
+  /* === EDUCATION === */
+  .edu-item {
+    margin-bottom: 8px;
+  }
+
+  .edu-item:last-child { margin-bottom: 0; }
+
+  .edu-name {
+    font-weight: 700;
+    font-size: 9pt;
+    color: #1a1a2e;
+  }
+
+  .edu-detail {
+    font-size: 8pt;
+    color: #666;
+  }
+
+  .edu-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5pt;
+    font-weight: 600;
+    color: #e07b39;
+  }
+
+  /* === PRINT BUTTON === */
+  .print-bar {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+  }
+
+  .print-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #e07b39, #d4943f);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(224,123,57,0.3);
+    transition: all 0.25s;
+  }
+
+  .print-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(224,123,57,0.4);
+  }
+</style>
+</head>
+<body>
+
+<div class="resume-page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-content">
+      <h1>Mannem V.N. Harsha Vardhan<span class="accent">.</span></h1>
+      <div class="header-subtitle">
+        Computer Science Student<span class="sep">·</span>Full-Stack Developer<span class="sep">·</span>QA & Web Security Enthusiast
+      </div>
+      <div class="header-meta">
+        <span class="item"><a href="mailto:harshavardhanmannem18@gmail.com">harshavardhanmannem18@gmail.com</a></span>
+        <span class="item"><a href="tel:+917674897054">+91 7674897054</a></span>
+        <span class="item">Vinukonda, Palnadu, AP</span>
+        <span class="item">B.Tech CSE · GMRIT</span>
+        <span class="item"><a href="https://github.com/harshavardhanmannem18-av" target="_blank">github.com/harshavardhanmannem18-av</a></span>
+        <span class="item"><a href="https://www.linkedin.com/in/mannem-venkata-naga-harsha-vardhan-128080423" target="_blank">linkedin.com/in/harsha-vardhan</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY: TWO COLUMNS -->
+  <div class="resume-body">
+
+    <!-- MAIN COLUMN -->
+    <div class="main-col">
+
+      <!-- OBJECTIVE -->
+      <div class="section">
+        <div class="section-title">Objective</div>
+        <p style="font-size:9pt; color:#444; line-height:1.6;">
+          Second-year B.Tech CSE student seeking opportunities in full-stack development, software testing, QA, and web application security. Combines strong programming fundamentals with hands-on internship experience in quality assurance, automation testing, and multimedia content creation.
+        </p>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="section">
+        <div class="section-title">Experience</div>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Multimedia & Software Testing Intern</span>
+            <span class="entry-date">Mar 2026 — Jul 2026</span>
+          </div>
+          <div class="entry-org">Variant Systems Inc.</div>
+          <ul class="entry-list">
+            <li>Gained hands-on experience in software testing, quality assurance, and AI-assisted testing methodologies.</li>
+            <li>Built proficiency in manual and automation testing (Selenium), API testing, and SQL, alongside multimedia content creation.</li>
+            <li>Recognized for attention to detail, analytical thinking, and effective cross-functional collaboration.</li>
+          </ul>
+          <span class="cert-badge">CERT ID: VS-2026-MX5RQN</span>
+        </div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="section">
+        <div class="section-title">Projects</div>
+
+        <div class="project">
+          <div class="project-name">Editing & Graphics — Dream College Path</div>
+          <div class="project-type">Client Project · Mar–Apr 2026</div>
+          <div class="project-desc">Multimedia editing and graphic design delivered for a US-based client as part of a B.Tech project engagement.</div>
+          <div class="project-tags">
+            <span class="tag">Video Editing</span>
+            <span class="tag">Graphic Design</span>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-name">Full Stack Development Workshop</div>
+          <div class="project-type">Training · Aug–Dec 2025</div>
+          <div class="project-desc">One-month, hands-on training across the web development stack covering HTML, CSS, JavaScript fundamentals.</div>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-name">Prompt Engineering Program</div>
+          <div class="project-type">Training · One Month</div>
+          <div class="project-desc">Structured program on working with and prompting AI models effectively for software development workflows.</div>
+          <div class="project-tags">
+            <span class="tag">Prompt Engineering</span>
+            <span class="tag">AI Tools</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="section">
+        <div class="section-title">Education</div>
+
+        <div class="edu-item">
+          <div class="entry-header">
+            <span class="edu-name">B.Tech in Computer Science & Engineering</span>
+            <span class="entry-date">2025 — Present</span>
+          </div>
+          <div class="edu-detail">GMR Institute of Technology (GMRIT), Rajam, Andhra Pradesh</div>
+          <div class="edu-score">SGPA: 8.745 / 10 · 2nd Year (3rd Semester)</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="entry-header">
+            <span class="edu-name">Intermediate (12th Board)</span>
+            <span class="entry-date">2023 — 2025</span>
+          </div>
+          <div class="edu-detail">Andhra Pradesh Board of Intermediate Education</div>
+          <div class="edu-score">94.6% · EAPCET Rank: 18,290</div>
+        </div>
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="section">
+        <div class="section-title">Certifications</div>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Multimedia & Software Testing Internship</span>
+            <span class="entry-date">Jul 14, 2026</span>
+          </div>
+          <div class="entry-org">Variant Systems Inc. · Credential ID: VS-2026-MX5RQN</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="side-col">
+
+      <!-- SKILLS -->
+      <div class="side-section">
+        <div class="side-title">Skills</div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Languages</div>
+          <div class="skill-items">
+            <span class="tag">C</span>
+            <span class="tag">Java</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Frontend</div>
+          <div class="skill-items">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Testing / QA</div>
+          <div class="skill-items">
+            <span class="tag">Manual Testing</span>
+            <span class="tag">Selenium</span>
+            <span class="tag">API Testing</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Security</div>
+          <div class="skill-items">
+            <span class="tag">Web Security</span>
+            <span class="tag">OWASP Basics</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Tools</div>
+          <div class="skill-items">
+            <span class="tag">Antigravity</span>
+            <span class="tag">Claude Code</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Creative</div>
+          <div class="skill-items">
+            <span class="tag">Video Editing</span>
+            <span class="tag">Flyer Design</span>
+            <span class="tag">Graphics</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENTS -->
+      <div class="side-section">
+        <div class="side-title">Achievements</div>
+        <ul class="ach-list">
+          <li>EAPCET Rank 18,290 (2025)</li>
+          <li>Coordinator, GMRIT Math Club</li>
+          <li>Coordinator, GMRIT CSAC Club</li>
+          <li>'C' Certificate, NCC</li>
+          <li>Medals in Athletics competitions</li>
+          <li>Decent percentile, JEE Mains 2025</li>
+          <li>Class Representative</li>
+          <li>Content Creator — YouTube & Instagram</li>
+          <li>NCC Cadet & Athletics team</li>
+          <li>Story writer, short films</li>
+        </ul>
+      </div>
+
+      <!-- CURRENTLY LEARNING -->
+      <div class="side-section">
+        <div class="side-title">Currently Learning</div>
+        <ul class="learn-list">
+          <li>Data Structures & Algorithms</li>
+          <li>Web Application Security</li>
+          <li>React</li>
+          <li>API Testing (advanced)</li>
+          <li>Full-Stack Development</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Print Button -->
+<div class="print-bar no-print">
+  <button class="print-btn" onclick="window.print()">⬇ Save as PDF</button>
+</div>
+
+</body>
+</html>

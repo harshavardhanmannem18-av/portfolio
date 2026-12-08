@@ -1,0 +1,21 @@
+{
+  "name": "harsha-chowdary-portfolio",
+  "version": "2.0.0",
+  "description": "Interactive 3D personal portfolio and retrieval-grounded Harsha AI assistant for Mannem Venkata Naga Harsha Vardhan Chowdary.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build": "node scripts/build.js",
+    "test": "node scripts/test.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

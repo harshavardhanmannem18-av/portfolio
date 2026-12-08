@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mannem Venkata Naga Harsha Vardhan Chowdary | Portfolio</title>
+<meta name="description" content="Interactive 3D portfolio of Mannem Venkata Naga Harsha Vardhan Chowdary — Full-Stack Developer, QA & Automation Testing, and AI Enthusiast.">
+<meta property="og:title" content="Harsha Vardhan Chowdary | Full-Stack, QA & AI Portfolio">
+<meta property="og:description" content="Explore projects, Variant Systems QA internship, interactive RAG & n8n AI lab, credentials gallery, and Harsha AI.">
+<meta property="og:type" content="website">
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js-reveal');
+  }
+</script>
+<link href="assets/fonts/fonts.css" rel="stylesheet">
+<link href="assets/css/styles.css" rel="stylesheet">
+<script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- MANDATORY PRESERVED CREAM + SUBTLE GREY GEOMETRIC WIREFRAME SPHERE -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-noise" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="site-header" id="siteHeader"></header>
+  <div class="scrim" id="scrim"></div>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation"></div>
+
+  <main id="main-content">
+    <!-- MODE 1: INTERACTIVE EXPERIENCE -->
+    <div id="experienceModeRoot">
+      <section id="home" class="hero" aria-label="Introduction"></section>
+      <section id="about" aria-labelledby="aboutTitle"></section>
+      <section id="skills" aria-labelledby="skillsTitle"></section>
+      <section id="projects" aria-labelledby="projectsTitle"></section>
+      <section id="experience" aria-labelledby="experienceTitle"></section>
+      <section id="ai-lab" aria-labelledby="aiLabTitle"></section>
+      <section id="qa-lab" aria-labelledby="qaLabTitle"></section>
+      <section id="creative-studio" aria-labelledby="creativeTitle"></section>
+      <section id="leadership" aria-labelledby="leadershipTitle"></section>
+      <section id="credentials" aria-labelledby="credentialsTitle"></section>
+      <section id="journey" aria-labelledby="journeyTitle"></section>
+      <section id="contact" aria-labelledby="contactTitle"></section>
+    </div>
+
+    <!-- MODE 2: RECRUITER / PROFESSIONAL PROFILE -->
+    <div id="recruiterModeRoot" hidden></div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+</div>
+
+<!-- Docked 3D Robot Guide Captions (Separate from Harsha AI) -->
+<div class="robot-dock" id="robotDock" aria-label="Portfolio guide captions"></div>
+
+<!-- Modals -->
+<div class="lightbox" id="projectCaseModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle"></div>
+<div class="lightbox" id="certViewerModal" role="dialog" aria-modal="true" aria-labelledby="certViewerTitle"></div>
+<div class="lightbox" id="creativeModal" role="dialog" aria-modal="true" aria-label="Creative studio sample preview"></div>
+
+<!-- SEPARATE AI PORTFOLIO ASSISTANT: HARSHA AI -->
+<button type="button" class="chat-toggle-btn pulse" id="chatToggleBtn" aria-label="Open Harsha AI assistant" aria-expanded="false" aria-controls="chatWindow">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2 22l5.197-1.303A9.944 9.944 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.476 0-2.886-.313-4.156-.88l-.297-.133L4.4 20l1.026-3.14-.15-.27A7.95 7.95 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/>
+  </svg>
+  <span class="chat-tooltip" aria-hidden="true">Ask Harsha AI</span>
+</button>
+
+<div class="chat-window" id="chatWindow" role="dialog" aria-modal="true" aria-labelledby="chatWindowTitle">
+  <div class="chat-header">
+    <div class="chat-header-info">
+      <div class="chat-avatar" aria-hidden="true">AI</div>
+      <div>
+        <div class="chat-title" id="chatWindowTitle">Harsha AI</div>
+        <div class="chat-subtitle">Retrieval-grounded portfolio assistant</div>
+      </div>
+    </div>
+    <div class="chat-header-actions">
+      <button type="button" class="chat-clear-btn" id="chatClearBtn" title="Clear chat history" aria-label="Clear chat history">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path fill="currentColor" d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3H9zm2 14H9V9h2v8zm4 0h-2V9h2v8z"/>
+        </svg>
+      </button>
+      <button type="button" class="chat-close-btn" id="chatCloseBtn" aria-label="Close Harsha AI">&times;</button>
+    </div>
+  </div>
+
+  <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+  <div class="chat-footer">
+    <form id="chatForm">
+      <input type="text" id="chatInput" autocomplete="off" placeholder="Ask Harsha AI anything..." aria-label="Ask Harsha AI a question">
+      <button type="submit" id="chatSendBtn" aria-label="Send message">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

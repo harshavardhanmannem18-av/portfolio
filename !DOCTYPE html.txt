@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harsha Vardhan | Computer Science Student & Full-Stack Developer</title>
+<meta name="description" content="Portfolio of Mannem Venkata Naga Harsha Vardhan Chaudary — Computer Science student, QA & web security enthusiast, and creative multimedia editor.">
+<meta property="og:title" content="Harsha Vardhan | CS Student & Full-Stack Developer">
+<meta property="og:description" content="Building practical software, exploring QA and web security, combining technology with creativity.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF3E8; --cream-2:#F3E9D8; --ink:#2B2620;
+    --navy:#14213D; --orange:#FF6B1A; --amber:#F2A65A;
+    --line: rgba(43,38,32,0.12); --focus: #14213D;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--cream); color:var(--ink); font-family:'Manrope',sans-serif; overflow-x:hidden;}
+  a{color:inherit;}
+  :focus-visible{ outline:2px solid var(--focus); outline-offset:3px; }
+  img{max-width:100%; display:block;}
+  #bg-canvas{position:fixed; inset:0; width:100%; height:100%; z-index:0; opacity:0.9;}
+  .bg-static{
+    position:fixed; inset:0; z-index:0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,107,26,0.10), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(20,33,61,0.08), transparent 45%);
+  }
+  .wrap{position:relative; z-index:2;}
+  section{max-width:1100px; margin:0 auto; padding:6vw;}
+  .sec-head{display:flex; align-items:baseline; gap:1rem; margin-bottom:2.6rem;}
+  .sec-num{font-family:'JetBrains Mono',monospace; color:var(--orange); font-size:0.85rem; font-weight:600; white-space:nowrap;}
+  .sec-rule{flex:1; height:1px; background:var(--line);}
+  h2{font-family:'Fraunces',serif; font-weight:700; font-size:clamp(1.7rem,3.6vw,2.25rem); color:var(--navy);}
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 6vw; background:rgba(250,243,232,0.7); backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent; transition:border-color 0.3s, background 0.3s;
+  }
+  nav.scrolled{ background:rgba(250,243,232,0.92); border-bottom-color:var(--line); }
+  .logo{font-family:'JetBrains Mono',monospace; font-weight:600; font-size:0.95rem; letter-spacing:0.02em; color:var(--navy); text-decoration:none;}
+  .logo span{color:var(--orange);}
+  .nav-links{list-style:none; display:flex; gap:2rem;}
+  .nav-links a{
+    text-decoration:none; color:var(--ink); font-size:0.78rem; font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.05em; text-transform:uppercase; opacity:0.7; transition:opacity 0.25s, color 0.25s;
+    padding-bottom:4px; border-bottom:1px solid transparent;
+  }
+  .nav-links a:hover, .nav-links a.active{ opacity:1; color:var(--orange); border-bottom-color:var(--orange);}
+  .hamburger{ display:none; background:none; border:none; cursor:pointer; padding:6px; }
+  .hamburger span{ display:block; width:22px; height:2px; background:var(--navy); margin:5px 0; transition:0.3s;}
+  .mobile-menu{
+    position:fixed; top:0; right:0; bottom:0; width:78%; max-width:320px; background:var(--cream);
+    z-index:60; padding:6rem 2rem 2rem; transform:translateX(100%); transition:transform 0.35s ease;
+    border-left:1px solid var(--line);
+  }
+  .mobile-menu.open{ transform:translateX(0); }
+  .mobile-menu ul{ list-style:none; display:flex; flex-direction:column; gap:1.4rem;}
+  .mobile-menu a{ text-decoration:none; color:var(--navy); font-family:'JetBrains Mono',monospace; text-transform:uppercase; font-size:0.9rem; letter-spacing:0.05em;}
+  .scrim{ position:fixed; inset:0; background:rgba(20,33,61,0.35); z-index:55; opacity:0; pointer-events:none; transition:opacity 0.3s;}
+  .scrim.open{ opacity:1; pointer-events:auto;}
+
+  /* HERO */
+  .hero{min-height:100vh; display:flex; flex-direction:column; justify-content:center; max-width:1200px; padding-top:8vh;}
+  .eyebrow{font-family:'JetBrains Mono',monospace; font-size:0.8rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--orange); font-weight:600; display:flex; align-items:center; gap:10px; margin-bottom:1.2rem;}
+  .eyebrow::before{content:''; width:28px; height:1px; background:var(--orange);}
+  h1.name{font-family:'Fraunces',serif; font-weight:800; font-size:clamp(2.4rem,7vw,4.4rem); line-height:1.04; color:var(--navy); letter-spacing:-0.01em;}
+  h1.name em{font-style:italic; font-weight:500; color:var(--orange);}
+  .role-lines{margin-top:1.1rem; font-family:'Manrope',sans-serif; font-weight:600; font-size:clamp(1rem,2vw,1.25rem); opacity:0.85;}
+  .role-lines span{display:block;}
+  .hero-desc{margin-top:1.3rem; font-size:1rem; line-height:1.7; max-width:560px; opacity:0.8;}
+  .hero-links{margin-top:2.2rem; display:flex; gap:1rem; flex-wrap:wrap; align-items:center;}
+  .btn{font-family:'JetBrains Mono',monospace; font-size:0.78rem; letter-spacing:0.04em; text-transform:uppercase; text-decoration:none; padding:0.9rem 1.5rem; border-radius:2px; font-weight:600; transition:all 0.25s; border:1px solid transparent; cursor:pointer;}
+  .btn-primary{background:var(--navy); color:var(--cream);}
+  .btn-primary:hover{background:var(--orange);}
+  .btn-ghost{border:1px solid var(--line); color:var(--ink); background:none;}
+  .btn-ghost:hover{border-color:var(--orange); color:var(--orange);}
+  .social-row{display:flex; gap:1rem; margin-left:0.4rem;}
+  .social-row a{font-family:'JetBrains Mono',monospace; font-size:0.78rem; opacity:0.65; text-decoration:underline; text-underline-offset:3px;}
+  .social-row a:hover{opacity:1; color:var(--orange);}
+  .meta-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-top:3.5rem; padding-top:1.8rem; border-top:1px solid var(--line); max-width:760px;}
+  .meta-item .m-label{font-family:'JetBrains Mono',monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.5; margin-bottom:0.3rem;}
+  .meta-item .m-value{font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:var(--navy); font-weight:600;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:3.5rem; align-items:start;}
+  .about-grid p{font-size:1rem; line-height:1.8; opacity:0.85; margin-bottom:1.1rem;}
+  .stat-block{background:var(--cream-2); border:1px solid var(--line); border-radius:4px; padding:1.8rem;}
+  .stat{display:flex; justify-content:space-between; align-items:baseline; padding:0.8rem 0; border-bottom:1px solid var(--line);}
+  .stat:last-child{border-bottom:none;}
+  .stat-label{font-family:'JetBrains Mono',monospace; font-size:0.75rem; text-transform:uppercase; opacity:0.6; letter-spacing:0.04em;}
+  .stat-value{font-family:'Fraunces',serif; font-weight:700; font-size:1.2rem; color:var(--navy);}
+  .placeholder{color:var(--orange); font-style:italic; opacity:0.75;}
+
+  /* WHAT I DO */
+  .what-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem;}
+  .what-card{background:var(--cream-2); border:1px solid var(--line); border-radius:4px; padding:1.6rem; transition:transform 0.25s, border-color 0.25s;}
+  .what-card:hover{transform:translateY(-4px); border-color:var(--orange);}
+  .what-num{font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--orange); font-weight:600;}
+  .what-card h3{font-family:'Fraunces',serif; font-size:1.1rem; color:var(--navy); margin:0.5rem 0 0.7rem;}
+  .what-card ul{list-style:none; font-size:0.85rem; opacity:0.8; line-height:1.7;}
+
+  /* TECH STACK */
+  .stack-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1rem;}
+  .stack-card{border:1px solid var(--line); border-radius:4px; padding:1.2rem;}
+  .stack-card h4{font-family:'JetBrains Mono',monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--orange); margin-bottom:0.6rem;}
+  .stack-tags{display:flex; flex-wrap:wrap; gap:0.4rem;}
+  .tag{font-family:'JetBrains Mono',monospace; font-size:0.72rem; background:var(--cream-2); border:1px solid var(--line); padding:0.25rem 0.55rem; border-radius:2px;}
+
+  /* DEMO */
+  .demo-box{border:1px solid var(--line); border-radius:4px; background:var(--cream-2); padding:1.8rem;}
+  .demo-label{font-family:'JetBrains Mono',monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--orange); margin-bottom:0.8rem;}
+  .demo-box textarea{
+    width:100%; min-height:90px; font-family:'JetBrains Mono',monospace; font-size:0.85rem; padding:0.9rem;
+    border:1px solid var(--line); border-radius:3px; background:var(--cream); color:var(--ink); resize:vertical;
+  }
+  .demo-output{margin-top:1rem; font-family:'JetBrains Mono',monospace; font-size:0.82rem; background:var(--navy); color:var(--cream); padding:1rem; border-radius:3px; word-break:break-all; white-space:pre-wrap;}
+  .demo-note{font-size:0.85rem; opacity:0.75; margin-top:0.8rem; line-height:1.6;}
+
+  /* PROJECTS */
+  .featured-card{border:1px solid var(--line); border-radius:6px; padding:2.4rem; background:rgba(255,255,255,0.3); margin-bottom:2rem;}
+  .featured-label{font-family:'JetBrains Mono',monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--orange); margin-bottom:0.8rem;}
+  .featured-card h3{font-family:'Fraunces',serif; font-size:1.7rem; color:var(--navy); margin-bottom:0.8rem;}
+  .fp-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:1.5rem;}
+  .fp-block h5{font-family:'JetBrains Mono',monospace; font-size:0.7rem; text-transform:uppercase; color:var(--orange); margin-bottom:0.4rem;}
+  .fp-block p{font-size:0.9rem; line-height:1.6; opacity:0.85;}
+  .project-card{border:1px solid var(--line); border-radius:4px; padding:1.6rem; margin-bottom:1rem; background:rgba(255,255,255,0.25); transition:transform 0.2s, border-color 0.2s;}
+  .project-card:hover{transform:translateX(4px); border-color:var(--orange);}
+  .project-title{font-family:'Fraunces',serif; font-weight:700; font-size:1.15rem; color:var(--navy); margin-bottom:0.4rem;}
+  .project-meta{font-family:'JetBrains Mono',monospace; font-size:0.7rem; text-transform:uppercase; color:var(--orange); margin-bottom:0.6rem; letter-spacing:0.04em;}
+  .project-desc{font-size:0.9rem; line-height:1.6; opacity:0.82;}
+
+  /* TIMELINE */
+  .timeline-item{display:grid; grid-template-columns:140px 1fr; gap:2rem; padding:2.1rem 0; border-top:1px solid var(--line);}
+  .timeline-item:last-child{border-bottom:1px solid var(--line);}
+  .t-date{font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--orange); font-weight:600;}
+  .t-role{font-family:'Fraunces',serif; font-weight:700; font-size:1.2rem; color:var(--navy); margin-bottom:0.4rem;}
+  .t-org{font-size:0.9rem; opacity:0.6; margin-bottom:0.7rem; font-weight:600;}
+  .t-list{list-style:none;}
+  .t-list li{font-size:0.92rem; line-height:1.6; opacity:0.82; margin-bottom:0.4rem; padding-left:1.1rem; position:relative;}
+  .t-list li::before{content:'—'; position:absolute; left:0; color:var(--orange);}
+  .cert-tag{display:inline-block; margin-top:0.8rem; font-family:'JetBrains Mono',monospace; font-size:0.7rem; background:var(--navy); color:var(--cream); padding:0.3rem 0.65rem; border-radius:2px;}
+
+  /* CERTS */
+  .cert-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;}
+  .cert-card{border:1px solid var(--line); border-radius:4px; padding:1.4rem; background:rgba(255,255,255,0.25);}
+  .cert-card h4{font-family:'Fraunces',serif; font-size:1.05rem; color:var(--navy); margin-bottom:0.3rem;}
+  .cert-meta{font-family:'JetBrains Mono',monospace; font-size:0.72rem; opacity:0.6; margin-bottom:0.5rem;}
+  .cert-id{font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--orange);}
+
+  /* ACHIEVEMENTS */
+  .ach-grid{display:grid; grid-template-columns:1fr 1fr; gap:0.7rem 2.2rem;}
+  .ach-item{display:flex; gap:0.8rem; align-items:flex-start; padding:0.6rem 0; border-bottom:1px solid var(--line);}
+  .ach-check{color:var(--orange); font-family:'JetBrains Mono',monospace; font-weight:700;}
+  .ach-item p{font-size:0.92rem; line-height:1.5; opacity:0.85;}
+
+  /* LEARNING */
+  .learn-list{display:flex; flex-wrap:wrap; gap:0.7rem;}
+  .learn-tag{font-family:'JetBrains Mono',monospace; font-size:0.8rem; border:1px solid var(--line); padding:0.5rem 0.9rem; border-radius:2px; display:flex; align-items:center; gap:0.5rem;}
+  .learn-tag::before{content:'→'; color:var(--orange);}
+
+  /* CREATIVE */
+  .creative-note{border:1px dashed var(--line); border-radius:4px; padding:1.6rem; font-size:0.9rem; line-height:1.7; opacity:0.85;}
+
+  /* RESUME CTA */
+  .resume-cta{border:1px solid var(--line); border-radius:6px; padding:3rem; text-align:center; background:var(--cream-2);}
+  .resume-cta h2{margin-bottom:0.8rem;}
+  .resume-cta p{max-width:480px; margin:0 auto 1.6rem; opacity:0.8; font-size:0.95rem; line-height:1.6;}
+
+  /* CONTACT */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:3rem;}
+  .contact-row{display:flex; flex-direction:column; gap:1.4rem; margin-top:1.5rem;}
+  .contact-label{font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.5; margin-bottom:0.25rem; font-family:'JetBrains Mono',monospace;}
+  .contact-item a{font-family:'JetBrains Mono',monospace; font-size:0.92rem; text-decoration:none;}
+  .contact-item a:hover{color:var(--orange);}
+  form{display:flex; flex-direction:column; gap:1rem;}
+  form label{font-family:'JetBrains Mono',monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; opacity:0.6; margin-bottom:0.3rem; display:block;}
+  form input, form textarea{width:100%; padding:0.8rem; border:1px solid var(--line); border-radius:3px; background:var(--cream-2); font-family:'Manrope',sans-serif; font-size:0.92rem; color:var(--ink);}
+  form input:focus, form textarea:focus{border-color:var(--orange);}
+  .form-status{font-family:'JetBrains Mono',monospace; font-size:0.8rem; min-height:1.2rem;}
+  .form-status.ok{color:#2e7d32;}
+  .form-status.err{color:#c0392b;}
+
+  footer{border-top:1px solid var(--line); padding:3rem 6vw; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1.5rem;}
+  .footer-brand{font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--navy);}
+  .footer-tag{font-size:0.85rem; opacity:0.6; margin-top:0.4rem;}
+  .footer-links{display:flex; gap:1.2rem; font-family:'JetBrains Mono',monospace; font-size:0.78rem;}
+  .footer-links a{text-decoration:none; opacity:0.7;}
+  .footer-links a:hover{opacity:1; color:var(--orange);}
+  .footer-copy{width:100%; text-align:center; font-family:'JetBrains Mono',monospace; font-size:0.7rem; opacity:0.4; margin-top:1rem;}
+
+  @media (max-width:900px){
+    .what-grid, .stack-grid{grid-template-columns:1fr 1fr;}
+    .fp-grid, .cert-grid, .ach-grid, .contact-grid, .about-grid{grid-template-columns:1fr;}
+    .meta-strip{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:760px){
+    .nav-links{display:none;}
+    .hamburger{display:block;}
+    .timeline-item{grid-template-columns:1fr; gap:0.5rem;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    #bg-canvas{display:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-static" id="bgStatic" aria-hidden="true" style="display:none;"></div>
+
+<div class="wrap">
+  <nav id="siteNav">
+    <a href="#home" class="logo">HV<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-nav>Home</a></li>
+      <li><a href="#about" data-nav>About</a></li>
+      <li><a href="#skills" data-nav>Skills</a></li>
+      <li><a href="#projects" data-nav>Projects</a></li>
+      <li><a href="#experience" data-nav>Experience</a></li>
+      <li><a href="#achievements" data-nav>Achievements</a></li>
+      <li><a href="#contact" data-nav>Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="eyebrow">Hello, I'm</div>
+    <h1 class="name">Mannem Venkata Naga<br><em>Harsha Vardhan Chaudary</em></h1>
+    <div class="role-lines">
+      <span>Computer Science Student</span>
+      <span>QA &amp; Web Security Enthusiast · Multimedia Creator</span>
+    </div>
+    <p class="hero-desc">I enjoy building practical software, testing it until it breaks, understanding why, and fixing it. Alongside coursework at GMRIT, I'm developing a focus on quality engineering and web application security — and I edit video and design digital flyers on the side.</p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="#projects">View My Work</a>
+      <a class="btn btn-ghost" href="Harsha_Vardhan_Resume.pdf" target="_blank" rel="noopener">Download Resume ↓</a>
+      <div class="social-row">
+        <a href="#" class="placeholder" title="Add GitHub URL">GitHub</a>
+        <a href="#" class="placeholder" title="Add LinkedIn URL">LinkedIn</a>
+        <a href="mailto:harshavardhanmannem18@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="meta-strip">
+      <div class="meta-item"><div class="m-label">Location</div><div class="m-value">Palnadu, AP, India</div></div>
+      <div class="meta-item"><div class="m-label">Education</div><div class="m-value">B.Tech CSE</div></div>
+      <div class="meta-item"><div class="m-label">Status</div><div class="m-value">Open to Opportunities</div></div>
+      <div class="meta-item"><div class="m-label">Currently</div><div class="m-value">Building + Learning</div></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head"><span class="sec-num">01 / ABOUT</span><h2>More than just code.</h2><div class="sec-rule"></div></div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a first-year B.Tech Computer Science student at GMRIT, Rajam, with a strong academic record and a growing focus on software quality and web application security. I completed an internship in QA and software testing, building practical skills in manual and automation testing, API testing, and SQL.</p>
+        <p>I care about understanding why software fails — not just that it does — and I'm actively building toward full-stack development skills to go with that testing mindset. Outside of engineering, I edit video, design digital flyers, and create tech content for YouTube and Instagram. I've also taken on leadership roles as a club coordinator and class representative at GMRIT.</p>
+      </div>
+      <div class="stat-block">
+        <div class="stat"><span class="stat-label">Current Year</span><span class="stat-value">1st Year</span></div>
+        <div class="stat"><span class="stat-label">Branch</span><span class="stat-value">CSE</span></div>
+        <div class="stat"><span class="stat-label">SGPA</span><span class="stat-value">8.745 / 10</span></div>
+        <div class="stat"><span class="stat-label">12th Board</span><span class="stat-value">94.6%</span></div>
+        <div class="stat"><span class="stat-label">EAPCET Rank</span><span class="stat-value">18,290</span></div>
+        <div class="stat"><span class="stat-label">Certifications</span><span class="stat-value">1 (QA Internship)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I DO -->
+  <section id="whatido">
+    <div class="sec-head"><span class="sec-num">—</span><h2>What I do.</h2><div class="sec-rule"></div></div>
+    <div class="what-grid" id="whatGrid"></div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section id="skills">
+    <div class="sec-head"><span class="sec-num">—</span><h2>Tech stack.</h2><div class="sec-rule"></div></div>
+    <div class="stack-grid" id="stackGrid"></div>
+  </section>
+
+  <!-- INTERACTIVE DEMO -->
+  <section id="demo">
+    <div class="sec-head"><span class="sec-num">—</span><h2>Security in practice.</h2><div class="sec-rule"></div></div>
+    <div class="demo-box">
+      <div class="demo-label">Live demo — Input Sanitizer</div>
+      <label for="demoInput" style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; opacity:0.7; display:block; margin-bottom:0.5rem;">Type any text, including HTML/script tags:</label>
+      <textarea id="demoInput" placeholder="e.g. &lt;script&gt;alert('xss')&lt;/script&gt;"></textarea>
+      <div class="demo-output" id="demoOutput" aria-live="polite">Sanitized output will appear here…</div>
+      <p class="demo-note">This small tool escapes HTML-sensitive characters (&lt;, &gt;, &amp;, ", ') before display — the same first-line defense against stored/reflected XSS that a QA or security review checks for. It runs entirely in your browser; nothing is sent anywhere.</p>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECT -->
+  <section id="projects">
+    <div class="sec-head"><span class="sec-num">02 / PROJECTS</span><h2>Things I've built.</h2><div class="sec-rule"></div></div>
+
+    <div class="featured-card">
+      <div class="featured-label">Featured Project</div>
+      <h3 class="placeholder">[ADD FEATURED PROJECT NAME]</h3>
+      <p style="opacity:0.8; font-size:0.95rem;">This slot is reserved for your strongest build — a full case study performs far better with recruiters than a list. Fill in the fields below once you have a project ready.</p>
+      <div class="fp-grid">
+        <div class="fp-block"><h5>Problem</h5><p class="placeholder">[Describe the problem it solves]</p></div>
+        <div class="fp-block"><h5>Solution</h5><p class="placeholder">[Describe your approach]</p></div>
+        <div class="fp-block"><h5>My Role</h5><p class="placeholder">[Your specific contribution]</p></div>
+        <div class="fp-block"><h5>Outcome</h5><p class="placeholder">[Result / what shipped]</p></div>
+      </div>
+      <div class="stack-tags" style="margin-top:1.3rem;">
+        <span class="tag placeholder">[Tech 1]</span><span class="tag placeholder">[Tech 2]</span><span class="tag placeholder">[Tech 3]</span>
+      </div>
+      <div class="hero-links" style="margin-top:1.3rem;">
+        <a class="btn btn-ghost placeholder" href="#" title="Add GitHub link">View GitHub</a>
+        <a class="btn btn-ghost placeholder" href="#" title="Add live demo link">View Live</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-title">Editing &amp; Graphics — Dream College Path</div>
+      <div class="project-meta">Client Project · Mar–Apr 2026</div>
+      <div class="project-desc">Multimedia editing and graphic design delivered for a US-based client as part of a B.Tech project engagement.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-title">Full Stack Development Workshop</div>
+      <div class="project-meta">Training · Aug–Dec 2025</div>
+      <div class="project-desc">One-month, hands-on training across the web development stack.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-title">Prompt Engineering Program</div>
+      <div class="project-meta">Training · One Month</div>
+      <div class="project-desc">Structured program on working with and prompting AI models effectively.</div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head"><span class="sec-num">03 / EXPERIENCE</span><h2>Where I've worked.</h2><div class="sec-rule"></div></div>
+    <div class="timeline-item">
+      <div class="t-date">Mar 2026<br>— Jul 2026</div>
+      <div>
+        <div class="t-role">Multimedia &amp; Software Testing Intern</div>
+        <div class="t-org">Variant Systems Inc.</div>
+        <ul class="t-list">
+          <li>Gained hands-on experience in software testing, quality assurance, and AI-assisted testing.</li>
+          <li>Built proficiency in manual and automation testing (Selenium), API testing, and SQL, alongside multimedia content creation.</li>
+          <li>Recognized for attention to detail, analytical thinking, and effective cross-functional collaboration.</li>
+        </ul>
+        <span class="cert-tag">CERT ID: VS-2026-MX5RQN</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs">
+    <div class="sec-head"><span class="sec-num">—</span><h2>Certifications &amp; training.</h2><div class="sec-rule"></div></div>
+    <div class="cert-grid" id="certGrid"></div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="sec-head"><span class="sec-num">—</span><h2>Achievements.</h2><div class="sec-rule"></div></div>
+    <div class="ach-grid" id="achGrid"></div>
+  </section>
+
+  <!-- CREATIVE WORK -->
+  <section id="creative">
+    <div class="sec-head"><span class="sec-num">—</span><h2>Beyond code.</h2><div class="sec-rule"></div></div>
+    <div class="creative-note">Gallery slot for video edits, digital flyers, and posters. <span class="placeholder">[Add images/clips here — recommend lazy-loaded thumbnails, category + year label on each, click-through to full view.]</span> Also runs a YouTube channel and Instagram page focused on tech content.</div>
+  </section>
+
+  <!-- CURRENTLY LEARNING -->
+  <section id="learning">
+    <div class="sec-head"><span class="sec-num">—</span><h2>Currently learning.</h2><div class="sec-rule"></div></div>
+    <div class="learn-list" id="learnList"></div>
+  </section>
+
+  <!-- GITHUB (placeholder-safe) -->
+  <section id="github">
+    <div class="sec-head"><span class="sec-num">—</span><h2>GitHub activity.</h2><div class="sec-rule"></div></div>
+    <div class="demo-box">
+      <p class="placeholder">GitHub profile not linked yet — add a username to pull repository count and recent activity here. Until then this section stays hidden from recruiters rather than showing fake numbers.</p>
+      <a class="btn btn-ghost" style="margin-top:1rem; display:inline-block;" href="#" title="Add GitHub URL">View GitHub Profile</a>
+    </div>
+  </section>
+
+  <!-- RESUME CTA -->
+  <section id="resume">
+    <div class="resume-cta">
+      <h2>Want the complete picture?</h2>
+      <p>Download my resume for a detailed overview of my education, skills, projects, certifications and experience.</p>
+      <a class="btn btn-primary" href="Harsha_Vardhan_Resume.pdf" target="_blank" rel="noopener">Download Resume ↓</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-head"><span class="sec-num">04 / CONTACT</span><h2>Let's build something useful.</h2><div class="sec-rule"></div></div>
+    <div class="contact-grid">
+      <div>
+        <p style="opacity:0.8; font-size:0.95rem; line-height:1.7; max-width:420px;">Open to internships and collaborations in software testing, QA, security, or multimedia/video editing work.</p>
+        <div class="contact-row">
+          <div class="contact-item"><div class="contact-label">Email</div><a href="mailto:harshavardhanmannem18@gmail.com">harshavardhanmannem18@gmail.com</a></div>
+          <div class="contact-item"><div class="contact-label">Phone</div><a href="tel:+917674897054">+91 7674897054</a></div>
+          <div class="contact-item"><div class="contact-label">Location</div><span>Vinukonda, Palnadu, Andhra Pradesh</span></div>
+        </div>
+      </div>
+      <form id="contactForm" novalidate>
+        <div>
+          <label for="cName">Name</label>
+          <input id="cName" name="name" type="text" required autocomplete="name">
+        </div>
+        <div>
+          <label for="cEmail">Email</label>
+          <input id="cEmail" name="email" type="email" required autocomplete="email">
+        </div>
+        <div>
+          <label for="cMsg">Message</label>
+          <textarea id="cMsg" name="message" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" id="sendBtn">Send Message</button>
+        <div class="form-status" id="formStatus" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="footer-brand">HARSHA VARDHAN</div>
+      <div class="footer-tag">Computer Science Student — Building. Testing. Learning.</div>
+    </div>
+    <div class="footer-links">
+      <a href="#" class="placeholder" title="Add GitHub URL">GitHub</a>
+      <a href="#" class="placeholder" title="Add LinkedIn URL">LinkedIn</a>
+      <a href="mailto:harshavardhanmannem18@gmail.com">Email</a>
+    </div>
+    <div class="footer-copy">© 2026 Harsha Vardhan — Single-file build (React/Vite port-ready, see data layer in source)</div>
+  </footer>
+</div>
+
+<script>
+/* =========================================================
+   DATA LAYER — Single Source of Truth
+   Mirrors these TypeScript interfaces (for future React/Vite port):
+
+   interface Project {
+     id: string; title: string; period: string; description: string;
+     tech: string[]; github?: string; live?: string; featured?: boolean;
+   }
+   interface Experience {
+     id: string; role: string; org: string; period: string;
+     bullets: string[]; certId?: string;
+   }
+   interface Certification {
+     id: string; name: string; issuer: string; date: string; credentialId?: string;
+   }
+   interface Achievement { id: string; text: string; }
+   interface SkillGroup { id: string; label: string; items: string[]; }
+   ========================================================= */
+
+const PROJECTS = [
+  { id:'p1', title:'Editing & Graphics — Dream College Path', period:'Mar–Apr 2026',
+    description:'Multimedia editing and graphic design delivered for a US-based client as part of a B.Tech project engagement.', tech:['Video Editing','Graphic Design'] },
+  { id:'p2', title:'Full Stack Development Workshop', period:'Aug–Dec 2025',
+    description:'One-month, hands-on training across the web development stack.', tech:['HTML','CSS','JavaScript'] },
+  { id:'p3', title:'Prompt Engineering Program', period:'One Month',
+    description:'Structured program on working with and prompting AI models effectively.', tech:['Prompt Engineering'] }
+];
+
+const EXPERIENCE = [
+  { id:'e1', role:'Multimedia & Software Testing Intern', org:'Variant Systems Inc.', period:'Mar 2026 – Jul 2026',
+    bullets:[
+      'Gained hands-on experience in software testing, quality assurance, and AI-assisted testing.',
+      'Built proficiency in manual and automation testing (Selenium), API testing, and SQL, alongside multimedia content creation.',
+      'Recognized for attention to detail, analytical thinking, and effective cross-functional collaboration.'
+    ], certId:'VS-2026-MX5RQN' }
+];
+
+const CERTIFICATIONS = [
+  { id:'c1', name:'Multimedia & Software Testing Internship', issuer:'Variant Systems Inc.', date:'Jul 14, 2026', credentialId:'VS-2026-MX5RQN' }
+];
+
+const ACHIEVEMENTS = [
+  'Secured EAPCET Rank of 18,290 (2025)',
+  'Coordinator, GMRIT Math Club',
+  'Coordinator, GMRIT CSAC Club',
+  "'C' Certificate, NCC",
+  'Medals in Athletics competitions',
+  'Decent percentile, JEE Mains 2025',
+  'Class Representative',
+  'Content Creator — YouTube & Instagram (tech)',
+  'NCC Cadet & Athletics team member',
+  'Story writer & screenplay contributor, short films'
+];
+
+const SKILL_GROUPS = [
+  { id:'lang', label:'Languages', items:['C','Java','Python'] },
+  { id:'front', label:'Frontend', items:['HTML','CSS'] },
+  { id:'testing', label:'Testing', items:['Manual Testing','Selenium (Automation)','API Testing','SQL'] },
+  { id:'tools', label:'Tools', items:['Antigravity','Claude Code'] },
+  { id:'security', label:'Security (learning)', items:['Web Security Fundamentals','OWASP Basics'] },
+  { id:'creative', label:'Creative', items:['Video Editing','Digital Flyer Design','Graphics'] }
+];
+
+const WHAT_I_DO = [
+  { num:'01', title:'Development', items:['Core programming (C, Java, Python)','HTML/CSS foundations','Actively building toward full-stack work'] },
+  { num:'02', title:'QA & Testing', items:['Manual testing','Automation testing (Selenium)','API testing','SQL for test data'] },
+  { num:'03', title:'Web Security', items:['Web security fundamentals','OWASP basics','Growing focus area'] },
+  { num:'04', title:'Creative', items:['Video editing','Digital flyer design','Content creation'] }
+];
+
+const LEARNING = ['Data Structures & Algorithms','Web Application Security','React','API Testing (advanced)','Full-Stack Development'];
+
+/* =========================================================
+   RENDER FROM DATA LAYER
+   ========================================================= */
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; }
+
+const whatGrid = document.getElementById('whatGrid');
+WHAT_I_DO.forEach(w=>{
+  const card = el('div','what-card');
+  card.innerHTML = `<div class="what-num">${w.num}</div><h3>${w.title}</h3><ul>${w.items.map(i=>`<li>— ${i}</li>`).join('')}</ul>`;
+  whatGrid.appendChild(card);
+});
+
+const stackGrid = document.getElementById('stackGrid');
+SKILL_GROUPS.forEach(g=>{
+  const card = el('div','stack-card');
+  card.innerHTML = `<h4>${g.label}</h4><div class="stack-tags">${g.items.map(i=>`<span class="tag">${i}</span>`).join('')}</div>`;
+  stackGrid.appendChild(card);
+});
+
+const certGrid = document.getElementById('certGrid');
+CERTIFICATIONS.forEach(c=>{
+  const card = el('div','cert-card');
+  card.innerHTML = `<h4>${c.name}</h4><div class="cert-meta">${c.issuer} · ${c.date}</div>${c.credentialId?`<div class="cert-id">CREDENTIAL: ${c.credentialId}</div>`:''}`;
+  certGrid.appendChild(card);
+});
+
+const achGrid = document.getElementById('achGrid');
+ACHIEVEMENTS.forEach(a=>{
+  const item = el('div','ach-item');
+  item.innerHTML = `<span class="ach-check">✓</span><p>${a}</p>`;
+  achGrid.appendChild(item);
+});
+
+const learnList = document.getElementById('learnList');
+LEARNING.forEach(l=>{
+  const tag = el('div','learn-tag', l);
+  learnList.appendChild(tag);
+});
+
+/* =========================================================
+   NAV: scroll state, scrollspy, mobile menu
+   ========================================================= */
+const siteNav = document.getElementById('siteNav');
+window.addEventListener('scroll', ()=>{
+  siteNav.classList.toggle('scrolled', window.scrollY > 40);
+}, {passive:true});
+
+const navLinks = document.querySelectorAll('[data-nav]');
+const sections = [...document.querySelectorAll('section[id]')];
+const spy = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const id = entry.target.id;
+      navLinks.forEach(l=>l.classList.toggle('active', l.getAttribute('href') === '#'+id));
+    }
+  });
+}, {rootMargin:'-40% 0px -50% 0px'});
+sections.forEach(s=>spy.observe(s));
+
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const scrim = document.getElementById('scrim');
+function toggleMenu(open){
+  mobileMenu.classList.toggle('open', open);
+  scrim.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', String(open));
+}
+hamburger.addEventListener('click', ()=> toggleMenu(!mobileMenu.classList.contains('open')));
+scrim.addEventListener('click', ()=> toggleMenu(false));
+mobileMenu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> toggleMenu(false)));
+
+/* =========================================================
+   SECURITY DEMO — HTML sanitizer (client-side only)
+   ========================================================= */
+const demoInput = document.getElementById('demoInput');
+const demoOutput = document.getElementById('demoOutput');
+function sanitize(str){
+  return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+demoInput.addEventListener('input', ()=>{
+  demoOutput.textContent = demoInput.value ? sanitize(demoInput.value) : 'Sanitized output will appear here…';
+});
+
+/* =========================================================
+   CONTACT FORM — client-side validation, mailto fallback
+   (No backend in this static build — see section 33 of spec
+   for the Node/Express + Nodemailer version to wire up later)
+   ========================================================= */
+const form = document.getElementById('contactForm');
+const status = document.getElementById('formStatus');
+form.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const msg = document.getElementById('cMsg').value.trim();
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if(!name || !emailOk || !msg){
+    status.textContent = 'Please fill in all fields with a valid email.';
+    status.className = 'form-status err';
+    return;
+  }
+  status.textContent = 'Opening your email client…';
+  status.className = 'form-status ok';
+  const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+  const body = encodeURIComponent(`${msg}\n\n— ${name} (${email})`);
+  window.location.href = `mailto:harshavardhanmannem18@gmail.com?subject=${subject}&body=${body}`;
+});
+
+/* =========================================================
+   3D BACKGROUND — perf-aware: reduced motion, low-end device,
+   and mobile all fall back to a static CSS gradient instead
+   of loading Three.js at all (protects LCP/INP budgets).
+   Target web vitals for this page: LCP < 2.5s, CLS < 0.1, INP < 200ms.
+   ========================================================= */
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lowEndDevice = (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4) || window.innerWidth < 768;
+
+if(prefersReducedMotion || lowEndDevice){
+  document.getElementById('bg-canvas').style.display = 'none';
+  document.getElementById('bgStatic').style.display = 'block';
+} else {
+  const script = document.createElement('script');
+  script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  script.onload = initThree;
+  document.body.appendChild(script);
+}
+
+function initThree(){
+  const canvas = document.getElementById('bg-canvas');
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 1, 1000);
+  camera.position.z = 260;
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  const NUM = 140;
+  const range = 320;
+  const positions = new Float32Array(NUM*3);
+  const velocities = [];
+  for(let i=0;i<NUM;i++){
+    positions[i*3]=(Math.random()-0.5)*range;
+    positions[i*3+1]=(Math.random()-0.5)*range*0.6;
+    positions[i*3+2]=(Math.random()-0.5)*range*0.4;
+    velocities.push({x:(Math.random()-0.5)*0.12, y:(Math.random()-0.5)*0.12, z:(Math.random()-0.5)*0.08});
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions,3));
+  const points = new THREE.Points(geometry, new THREE.PointsMaterial({color:0xFF6B1A, size:4.2, transparent:true, opacity:0.95}));
+  scene.add(points);
+
+  const lineGeometry = new THREE.BufferGeometry();
+  const lineSegments = new THREE.LineSegments(lineGeometry, new THREE.LineBasicMaterial({color:0x14213D, transparent:true, opacity:0.35}));
+  scene.add(lineSegments);
+  const maxDist = 65;
+
+  function updateLines(){
+    const lp = [];
+    for(let i=0;i<NUM;i++) for(let j=i+1;j<NUM;j++){
+      const dx=positions[i*3]-positions[j*3], dy=positions[i*3+1]-positions[j*3+1], dz=positions[i*3+2]-positions[j*3+2];
+      if(Math.sqrt(dx*dx+dy*dy+dz*dz) < maxDist){
+        lp.push(positions[i*3],positions[i*3+1],positions[i*3+2], positions[j*3],positions[j*3+1],positions[j*3+2]);
+      }
+    }
+    lineGeometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(lp),3));
+    lineGeometry.attributes.position.needsUpdate = true;
+  }
+
+  let mouseX=0, mouseY=0;
+  window.addEventListener('mousemove', e=>{ mouseX=(e.clientX/window.innerWidth-0.5); mouseY=(e.clientY/window.innerHeight-0.5); });
+
+  let running = true;
+  document.addEventListener('visibilitychange', ()=>{ running = !document.hidden; });
+
+  let frame=0;
+  function animate(){
+    requestAnimationFrame(animate);
+    if(!running) return;
+    frame++;
+    for(let i=0;i<NUM;i++){
+      positions[i*3]+=velocities[i].x; positions[i*3+1]+=velocities[i].y; positions[i*3+2]+=velocities[i].z;
+      if(Math.abs(positions[i*3])>range/2) velocities[i].x*=-1;
+      if(Math.abs(positions[i*3+1])>range*0.3) velocities[i].y*=-1;
+      if(Math.abs(positions[i*3+2])>range*0.2) velocities[i].z*=-1;
+    }
+    geometry.attributes.position.needsUpdate = true;
+    if(frame%3===0) updateLines();
+    camera.position.x += (mouseX*30 - camera.position.x)*0.02;
+    camera.position.y += (-mouseY*20 - camera.position.y)*0.02;
+    camera.lookAt(scene.position);
+    scene.rotation.y += 0.0006;
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', ()=>{
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+}
+</script>
+</body>
+</html>
